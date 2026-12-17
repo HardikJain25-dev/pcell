@@ -51,6 +51,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: "Meet the team driving the placement initiatives.",
     keywords: ["team", "staff", "faculty"],
   },
+  "/statistics": {
+    title: "Placement Statistics - PCell",
+    description:
+      "Internship and placement insights for Shyam Lal College, compared across academic years.",
+    keywords: ["statistics", "placements", "internships", "insights", "packages"],
+  },
   "/admin": {
     title: "Admin - PCell",
     description: "Administrative panel for site management.",

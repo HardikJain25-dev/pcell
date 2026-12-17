@@ -1,7 +1,10 @@
 import { teamDb } from "./db-team";
 import { StudentTeamMember } from "@/types/student";
+import { unstable_noStore } from "next/cache";
 
 export async function getStudentTeam(): Promise<StudentTeamMember[]> {
+    unstable_noStore();
+
   const result = await teamDb.execute(`
     SELECT * FROM student_team
     WHERE active = 1

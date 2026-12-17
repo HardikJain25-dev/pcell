@@ -7,23 +7,25 @@ import {
   IconSettings,
   IconUserBolt,
   IconCalendar,
+  IconChartBar,
 } from "@tabler/icons-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import AdminTeam from "@/app/admin/team";
 import AdminDrives from "@/app/admin/drives";
 import AdminEvents from "@/app/admin/events";
+import AdminStatistics from "@/app/admin/statistics";
 import { useRouter } from "next/navigation";
 
 export function SidebarDemo() {
   const [open, setOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<"drives" | "team" | "events">("drives");
+  const [activeSection, setActiveSection] = useState<"drives" | "team" | "events" | "statistics">("drives");
   const router = useRouter();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const section = params.get("section");
-    if (section === "team" || section === "drives" || section === "events") {
+    if (section === "team" || section === "drives" || section === "events" || section === "statistics") {
       setActiveSection(section);
     }
   }, []);
@@ -63,14 +65,21 @@ export function SidebarDemo() {
       ),
     },
     {
-      label: "Logout",
+      label: "Statistics",
       href: "#",
       onClick: () => {
-        // Clear admin auth (adjust keys if you use different ones)
-        localStorage.removeItem("admin-auth");
-        document.cookie = "admin-auth=; Max-Age=0; path=/";
-
-        // Redirect to login or home
+        setActiveSection("statistics");
+        window.history.replaceState(null, "", "?section=statistics");
+      },
+      icon: (
+        <IconChartBar className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+      ),
+    },
+    {
+      label: "Logout",
+      href: "#",
+      onClick: async () => {
+        await fetch("/api/admin/logout", { method: "POST" });
         router.push("/admin/login");
       },
       icon: (
@@ -150,7 +159,7 @@ export const LogoIcon = () => {
 };
 
 type DashboardProps = {
-  activeSection: "drives" | "team" | "events";
+  activeSection: "drives" | "team" | "events" | "statistics";
 };
 
 const Dashboard = ({ activeSection }: DashboardProps) => {
@@ -173,6 +182,12 @@ const Dashboard = ({ activeSection }: DashboardProps) => {
         {activeSection === "events" && (
           <section id="events" className="space-y-6">
             <AdminEvents />
+          </section>
+        )}
+
+        {activeSection === "statistics" && (
+          <section id="statistics" className="space-y-6">
+            <AdminStatistics />
           </section>
         )}
 

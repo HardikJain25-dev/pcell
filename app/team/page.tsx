@@ -3,7 +3,7 @@ import MobileTeam from "../components/mobileteam"
 import { getStudentTeam } from "@/lib/studentsteam";
 import Team from "../components/team";
 
-
+export const dynamic = 'force-dynamic';
 
 export default async function Page(){
   const teamMembers = await getStudentTeam(); 

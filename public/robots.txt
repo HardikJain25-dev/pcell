@@ -4,4 +4,4 @@ Disallow: /admin/login
 Disallow: /api/
 Disallow: /auth/
 Disallow: /private/
-Sitemap: https://pcell-kappa.vercel.app/sitemap.xml
+Sitemap: https://placementcellslc.com/sitemap.xml

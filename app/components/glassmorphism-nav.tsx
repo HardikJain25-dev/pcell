@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 import { Menu, X, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -12,6 +13,7 @@ const navigation = [
   { name: "Team", href: "/team" },
   { name: "Recruiter", href: "/recruiter" },
   { name: "Drive", href: "/drive" },
+  { name: "Statistics", href: "/statistics" },
 ]
 
 export function GlassmorphismNav() {
@@ -19,6 +21,7 @@ export function GlassmorphismNav() {
   const [isVisible, setIsVisible] = useState(true)
   const [hasLoaded, setHasLoaded] = useState(false)
   const lastScrollY = useRef(0)
+  const pathname = usePathname()
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -137,25 +140,39 @@ export function GlassmorphismNav() {
                 {/* <div className="text-white/80 bold text-xl" >The Placement Cell</div> */}
               {/* Desktop Navigation */}
               <div className="hidden md:flex items-center space-x-8">
-                {navigation.map((item) =>
-                  item.href.startsWith("/") ? (
+                {navigation.map((item) => {
+                  if (!item.href.startsWith("/")) {
+                    return (
+                      <button
+                        key={item.name}
+                        onClick={() => scrollToSection(item.href)}
+                        className="text-black hover:text-slate hover:scale-105 transition-all duration-200 font-medium cursor-pointer"
+                      >
+                        {item.name}
+                      </button>
+                    )
+                  }
+
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname === item.href || pathname?.startsWith(`${item.href}/`)
+
+                  return (
                     <Link
                       key={item.name}
                       href={item.href}
-                      className="text-black hover:text-black hover:scale-115 transition-all duration-200 font-medium cursor-pointer dark:text-black dark:hover:text-white"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`relative text-black hover:text-black hover:scale-115 transition-all duration-200 cursor-pointer dark:text-black dark:hover:text-white ${
+                        isActive
+                          ? "font-semibold after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:rounded-full after:bg-black"
+                          : "font-medium"
+                      }`}
                     >
                       {item.name}
                     </Link>
-                  ) : (
-                    <button
-                      key={item.name}
-                      onClick={() => scrollToSection(item.href)}
-                      className="text-black hover:text-slate hover:scale-105 transition-all duration-200 font-medium cursor-pointer"
-                    >
-                      {item.name}
-                    </button>
-                  ),
-                )}
+                  )
+                })}
               </div>
 
               {/* Desktop CTA Button */}
@@ -212,14 +229,39 @@ export function GlassmorphismNav() {
 
             <div className="bg-white/0 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-2xl ">
               <div className="flex flex-col space-y-1">
-                {navigation.map((item, index) =>
-                  item.href.startsWith("/") ? (
+                {navigation.map((item, index) => {
+                  if (!item.href.startsWith("/")) {
+                    return (
+                      <button
+                        key={item.name}
+                        onClick={() => scrollToSection(item.href)}
+                        className={`text-black hover:text-white hover:bg-white/10 rounded-lg px-3 py-3 text-left transition-all duration-300 font-medium cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
+                          isOpen ? "animate-mobile-menu-item" : ""
+                        }`}
+                        style={{
+                          animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
+                        }}
+                      >
+                        {item.name}
+                      </button>
+                    )
+                  }
+
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname === item.href || pathname?.startsWith(`${item.href}/`)
+
+                  return (
                     <Link
                       key={item.name}
                       href={item.href}
-                      className={`text-black hover:text-white hover:bg-white/10 rounded-lg px-3 py-3 text-left transition-all duration-300 font-medium cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
-                        isOpen ? "animate-mobile-menu-item" : ""
-                      }`}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`rounded-lg px-3 py-3 text-left transition-all duration-300 cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
+                        isActive
+                          ? "font-semibold text-black bg-white/20"
+                          : "font-medium text-black hover:text-white hover:bg-white/10"
+                      } ${isOpen ? "animate-mobile-menu-item" : ""}`}
                       style={{
                         animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
                       }}
@@ -227,21 +269,8 @@ export function GlassmorphismNav() {
                     >
                       {item.name}
                     </Link>
-                  ) : (
-                    <button
-                      key={item.name}
-                      onClick={() => scrollToSection(item.href)}
-                      className={`text-black hover:text-white hover:bg-white/10 rounded-lg px-3 py-3 text-left transition-all duration-300 font-medium cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
-                        isOpen ? "animate-mobile-menu-item" : ""
-                      }`}
-                      style={{
-                        animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
-                      }}
-                    >
-                      {item.name}
-                    </button>
-                  ),
-                )}
+                  )
+                })}
                 <div className="h-px bg-white/0 my-2" />
                 <button
                   className={`relative bg-white hover:bg-gray-50 text-black font-medium px-6 py-3 rounded-full flex items-center transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer group transform ${

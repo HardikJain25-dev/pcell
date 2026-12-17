@@ -29,6 +29,7 @@ export default function Footer() {
             <li><a href="/team" className="inline-flex items-center hover:scale-105 transition-transform duration-200 ease-out hover:text-[#37322F]">Teams</a></li>
             <li><a href="/recruiter" className="inline-flex items-center hover:scale-105 transition-transform duration-200 ease-out hover:text-[#37322F]">Recruiter</a></li>
             <li><a href="/drive" className="inline-flex items-center hover:scale-105 transition-transform duration-200 ease-out hover:text-[#37322F]">Drive</a></li>
+            <li><a href="/statistics" className="inline-flex items-center hover:scale-105 transition-transform duration-200 ease-out hover:text-[#37322F]">Statistics</a></li>
             
           </ul>
         </div>
